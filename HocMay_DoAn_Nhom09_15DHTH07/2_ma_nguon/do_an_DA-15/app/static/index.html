@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DA-15 · Cái nút co rút - tâm lớp co rút trên dữ liệu Yeast</title>
+  <link rel="stylesheet" href="/static/css/style.css?v=2">
+</head>
+<body>
+<div id="bang-may-chu" role="alert">Mất kết nối tới máy chủ (http://127.0.0.1:8000). Hãy kiểm tra cửa sổ
+  chạy <code>uvicorn app.main:app</code>. Trang sẽ tự kết nối lại khi máy chủ chạy trở lại.</div>
+<header>
+  <h1>DA-15 · Lớp chỉ có năm mẫu: tâm lớp co rút trên dữ liệu vị trí protein</h1>
+  <span class="phu">Nhóm 09 · 15DHTH07 · Học máy HK1 2026-2027</span>
+</header>
+<nav aria-label="Sáu màn hình">
+  <a href="#tong-quan">1. Tổng quan &amp; dữ liệu</a>
+  <a href="#du-doan">2. Thử mô hình</a>
+  <a href="#huan-luyen">3. Huấn luyện &amp; đánh giá</a>
+  <a href="#giam-chieu">4. Giảm chiều (CLO1)</a>
+  <a href="#ket-qua">5. So sánh &amp; kết quả</a>
+  <a href="#co-rut">6. Cái nút co rút</a>
+</nav>
+<main>
+<!-- ============================================================ 1 -->
+<section class="man-hinh" id="tong-quan">
+  <h2>1. Tổng quan bài toán và dữ liệu</h2>
+  <p class="dan">Dự đoán <b>protein của nấm men cư trú ở đâu trong tế bào</b> (10 vị trí) từ 8 chỉ số tính
+    trên chuỗi amino acid. Bộ dữ liệu lệch cực đoan: lớp CYT có 463 mẫu, lớp ERL chỉ có 5.
+    <b>Câu hỏi nghiên cứu:</b> co rút tâm lớp (phép CHỌN đặc trưng) bao nhiêu thì cứu được lớp hiếm mà lớp
+    lớn chưa bị hại, và nó khác gì so với chiếu xuống ít chiều hơn bằng LDA (phép CHIẾU)?</p>
+  <div class="trang-thai" id="tt-1"></div>
+  <div class="luoi">
+    <div class="the c3"><div class="nhan-nho">Số mẫu</div><div class="so-lon" id="kk-mau">-</div></div>
+    <div class="the c3"><div class="nhan-nho">Số đặc trưng (đã bỏ tên protein)</div><div class="so-lon" id="kk-dt">-</div></div>
+    <div class="the c3"><div class="nhan-nho">Số lớp · lớn nhất / nhỏ nhất</div><div class="so-lon" id="kk-lop">-</div></div>
+    <div class="the c3"><div class="nhan-nho">Ô khuyết · dòng trùng · số điều kiện</div><div class="so-lon" id="kk-khuyet">-</div></div>
+    <div class="the c7"><canvas id="bd-phan-bo"></canvas>
+      <div class="chu-thich">Trục tung thang log để nhìn được lớp 5 mẫu. Nguồn: UCI Machine Learning Repository, bộ số 110 (Horton &amp; Nakai, 1996).</div></div>
+    <div class="the c5"><h3>Bảng kiểm kê theo lớp</h3><div class="cuon"><table id="bang-lop"></table></div>
+      <div class="chu-thich" id="ghi-erl"></div></div>
+    <div class="the c12"><h3>Sơ đồ quy trình xử lý</h3>
+      <div class="quy-trinh">
+        <span class="buoc">yeast.data (1.484 × 8)</span><span class="mui">→</span>
+        <span class="buoc">Chia phân tầng 5 phần × 10 lần</span><span class="mui">→</span>
+        <span class="buoc">Chuẩn hoá (khớp trên tập huấn luyện)</span><span class="mui">→</span>
+        <span class="buoc">CV lồng 4 phần dò Δ / k</span><span class="mui">→</span>
+        <span class="buoc">Tâm lớp co rút (CHỌN) · LDA / PCA (CHIẾU)</span><span class="mui">→</span>
+        <span class="buoc">macro-F1, F1 từng lớp, Wilcoxon</span><span class="mui">→</span>
+        <span class="buoc">Lưu mô hình → ứng dụng</span>
+      </div></div>
+    <div class="the c12"><h3>Mẫu dữ liệu thật từ tập huấn luyện (1 mẫu mỗi lớp)</h3>
+      <div class="cuon"><table id="bang-mau"></table></div></div>
+    <div class="the c12"><h3>Tám đặc trưng đo cái gì</h3><div class="cuon"><table id="bang-dt"></table></div></div>
+  </div>
+</section>
+
+<!-- ============================================================ 2 -->
+<section class="man-hinh" id="du-doan">
+  <h2>2. Thử mô hình trực tiếp</h2>
+  <p class="dan">Chọn một protein trong tập kiểm tra (mô hình chưa từng thấy) hoặc tự nhập 8 chỉ số, chọn các
+    mô hình cần so rồi bấm Dự đoán. Mọi mô hình đã được huấn luyện ngoại tuyến; ứng dụng chỉ suy luận.</p>
+  <div class="luoi">
+    <div class="the c5">
+      <h3>Đầu vào</h3>
+      <div class="hang"><label for="chon-mau">Mẫu kiểm tra:</label>
+        <select id="chon-mau" class="o-bang" style="flex:1"></select></div>
+      <div class="hang" id="o-nhap"></div>
+      <div class="hang"><label><input type="checkbox" id="tu-nhap"> Tự nhập giá trị (thang gốc 0-1)</label></div>
+      <div class="hang"><label for="dd-delta">Δ cho tâm lớp co rút:</label>
+        <input type="number" id="dd-delta" step="0.1" min="0" max="15" style="width:90px">
+        <span class="nhan-nho" id="dd-delta-goi-y"></span></div>
+      <h3>Mô hình (chọn ít nhất 1)</h3>
+      <div id="ds-mo-hinh"></div>
+      <div class="hang" style="margin-top:10px"><button id="nut-du-doan">Dự đoán</button></div>
+      <div class="trang-thai" id="tt-2"></div>
+    </div>
+    <div class="the c7"><h3>Kết quả so sánh cạnh nhau</h3><div id="kq-du-doan" class="luoi"></div></div>
+  </div>
+</section>
+
+<!-- ============================================================ 3 -->
+<section class="man-hinh" id="huan-luyen">
+  <h2>3. Huấn luyện và đánh giá (cấu hình nhỏ, chạy nền)</h2>
+  <p class="dan">Chạy kiểm định chéo phân tầng cho tâm lớp co rút ở một Δ. Tối đa 5.000 dòng, thường xong dưới
+    10 giây. Có thể dừng giữa chừng; tiến độ và nhật ký cập nhật mỗi 400 ms.</p>
+  <div class="luoi">
+    <div class="the c4">
+      <h3>Siêu tham số</h3>
+      <form id="form-hl">
+        <div class="hang"><label for="hl-delta" style="width:150px">Δ co rút</label><input type="number" id="hl-delta" value="0" step="0.1" min="0" max="15"></div>
+        <div class="hang"><label for="hl-phan" style="width:150px">Số phần CV</label><select id="hl-phan"><option>2</option><option>3</option><option>4</option><option selected>5</option></select></div>
+        <div class="hang"><label for="hl-lan" style="width:150px">Số lần lặp</label><input type="number" id="hl-lan" value="3" min="1" max="10"></div>
+        <div class="hang"><label for="hl-mau" style="width:150px">Số mẫu con</label><input type="number" id="hl-mau" value="1484" min="200" max="5000"></div>
+        <div class="hang"><label><input type="checkbox" id="hl-tn"> Tiên nghiệm tỉ lệ n<sub>k</sub>/n (mặc định: đều)</label></div>
+        <div class="hang"><label><input type="checkbox" id="hl-co" checked> Chuẩn hoá cả hai cột cờ erl, pox</label></div>
+        <div class="hang"><button type="submit" id="nut-chay">Chạy</button>
+          <button type="button" class="nguy" id="nut-dung" disabled>Dừng</button></div>
+      </form>
+      <div class="trang-thai" id="tt-3"></div>
+    </div>
+    <div class="the c8">
+      <h3>Tiến độ <span class="nhan-nho" id="hl-dem"></span></h3>
+      <div class="thanh-tien-do" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="hl-thanh"><div></div></div>
+      <h3 style="margin-top:12px">Nhật ký chạy</h3>
+      <div class="nhat-ky" id="hl-nhat-ky" aria-live="polite"></div>
+    </div>
+    <div class="the c6"><canvas id="hl-nham-lan"></canvas>
+      <div class="hop-mo-ta" id="hl-o">Bấm vào một ô của ma trận để xem nghĩa của nó.</div></div>
+    <div class="the c6"><h3>Độ đo theo lớp <span class="nhan-nho" id="hl-macro"></span></h3>
+      <div class="cuon"><table id="hl-bang"></table></div></div>
+  </div>
+</section>
+
+<!-- ============================================================ 4 -->
+<section class="man-hinh" id="giam-chieu">
+  <h2>4. Phân tích giảm chiều (CLO1): LDA và PCA tự viết</h2>
+  <p class="dan">Kéo k để thấy tỉ lệ phương sai (PCA) / tỉ lệ phân biệt (LDA) tích luỹ và hiệu năng thay đổi theo.
+    Trần LDA = min(C − 1, p) = min(9, 8) = <b>8</b>, không phải 9.</p>
+  <div class="the" style="margin-bottom:16px">
+    <div class="hang"><div class="chuyen" role="group" aria-label="Phép chiếu">
+      <button id="gc-lda" class="chon">LDA (có nhãn)</button><button id="gc-pca">PCA (không nhãn)</button></div>
+      <label for="gc-k" style="min-width:130px">Số chiều k = <b id="gc-k-so">2</b></label>
+      <input type="range" id="gc-k" min="1" max="8" value="2" style="max-width:420px">
+      <span class="nhan-nho" id="gc-so"></span></div>
+    <div class="trang-thai" id="tt-4"></div>
+  </div>
+  <div class="luoi">
+    <div class="the c6"><canvas id="gc-phan-tan"></canvas>
+      <div class="chu-thich">Điểm lớn viền đen = 3 lớp hiếm VAC, POX, ERL. Phân tán luôn vẽ 2 trục đầu.</div></div>
+    <div class="the c6"><canvas id="gc-tich-luy"></canvas></div>
+    <div class="the c6"><canvas id="gc-hieu-nang"></canvas></div>
+    <div class="the c6"><h3>Trọng số của 8 đặc trưng gốc trong k trục</h3>
+      <div class="cuon"><table id="gc-trong-so"></table></div>
+      <div class="chu-thich">Mỗi trục mới trộn cả 8 cột: đây là lý do phép chiếu làm mất tên gọi sinh học.</div></div>
+  </div>
+</section>
+
+<!-- ============================================================ 5 -->
+<section class="man-hinh" id="ket-qua">
+  <h2>5. So sánh và kết quả</h2>
+  <p class="dan">Mọi số đọc từ <code>results/</code> đã tính sẵn: trung bình ± độ lệch chuẩn trên 50 lần đo
+    (5 phần × 10 lần, hạt giống 20262027…20262036). Phương án ERL: <b>giữ</b>. Bấm tiêu đề cột để sắp xếp.</p>
+  <div class="trang-thai" id="tt-5"></div>
+  <div class="luoi">
+    <div class="the c12"><div class="cuon" style="max-height:520px"><table id="kq-bang"></table></div>
+      <div class="hang" style="margin-top:10px" id="kq-tai"></div></div>
+    <div class="the c12"><canvas id="kq-cot"></canvas></div>
+    <div class="the c6"><canvas id="kq-delta"></canvas></div>
+    <div class="the c6"><canvas id="kq-k"></canvas></div>
+    <div class="the c12"><h3>Kiểm định và kết luận</h3><div id="kq-kiem-dinh"></div></div>
+  </div>
+</section>
+
+<!-- ============================================================ 6 -->
+<section class="man-hinh" id="co-rut">
+  <h2>6. Cái nút co rút: xem đặc trưng tắt dần theo từng lớp</h2>
+  <p class="dan">Mỗi ô là độ lệch chuẩn hoá d′<sub>ik</sub> của đặc trưng i ở lớp k so với tâm chung. Kéo Δ: các ô
+    tắt dần về trắng. Lớp hiếm có hệ số m<sub>k</sub> lớn nên cùng một độ lệch thô cho |d| nhỏ hơn - nó bị kéo về
+    tâm chung trước, trừ khi có một tín hiệu rất mạnh (như cờ HDEL của ERL).</p>
+  <div class="the" style="margin-bottom:16px">
+    <div class="hang"><div class="chuyen" role="group" aria-label="Chế độ">
+      <button id="cr-che-do-co" class="chon">Chế độ co rút (Δ)</button><button id="cr-che-do-lda">Chế độ LDA (k)</button></div>
+      <label><input type="checkbox" id="cr-erl" checked> Tính lớp ERL vào macro-F1</label></div>
+    <div class="hang" id="cr-hang-delta"><label for="cr-delta" style="min-width:110px">Δ = <b id="cr-delta-so">0.0</b></label>
+      <input type="range" id="cr-delta" min="0" max="12.5" step="0.1" value="0"></div>
+    <div class="hang" id="cr-hang-k" style="display:none"><label for="cr-k" style="min-width:110px">k LDA = <b id="cr-k-so">8</b></label>
+      <input type="range" id="cr-k" min="1" max="8" step="1" value="8"></div>
+    <div class="trang-thai" id="tt-6"></div>
+  </div>
+  <div class="luoi">
+    <div class="the c8"><canvas id="cr-ban-do"></canvas>
+      <div class="hop-mo-ta" id="cr-mo-ta">Bấm một ô để xem đặc trưng đo cái gì; bấm tên lớp (bên trái) để xem đường F1 của lớp đó theo Δ.</div></div>
+    <div class="the c4">
+      <div class="nhan-nho">macro-F1 (CV 50 lần đo, giữ ERL)</div><div class="so-lon" id="cr-macro">-</div>
+      <div class="nhan-nho" id="cr-macro-phu"></div><hr>
+      <div class="nhan-nho">Số ô còn sáng (trên 80)</div><div class="so-lon" id="cr-song">-</div><hr>
+      <div class="nhan-nho">F1 riêng lớp ERL (5 mẫu)</div><div class="so-lon" id="cr-erl-f1">-</div>
+      <div class="nhan-nho">Mỗi fold chỉ có 1 mẫu ERL kiểm tra: F1 này chỉ nhận vài giá trị rời rạc, không đủ để kết luận.</div><hr>
+      <div class="nhan-nho">Δ làm từng lớp mất hết đặc trưng</div><div id="cr-tat" style="font-size:13px"></div>
+    </div>
+    <div class="the c12"><canvas id="cr-duong"></canvas></div>
+    <div class="the c12"><canvas id="cr-duong-lop"></canvas></div>
+    <div class="the c6"><canvas id="cr-nl-hien"></canvas></div>
+    <div class="the c6"><canvas id="cr-nl-0"></canvas></div>
+  </div>
+</section>
+</main>
+<footer>Ứng dụng chạy hoàn toàn cục bộ, không tải gì từ Internet. API: <a href="/docs">/docs</a></footer>
+<script src="/static/js/charts.js?v=2"></script>
+<script src="/static/js/canvas.js?v=2"></script>
+<script src="/static/js/app.js?v=2"></script>
+</body>
+</html>

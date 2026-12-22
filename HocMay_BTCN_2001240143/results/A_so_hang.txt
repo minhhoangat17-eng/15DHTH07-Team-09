@@ -1,0 +1,4 @@
+ban_dau=3042
+trung_lap=42
+sai_logic=31
+con_lai=2969

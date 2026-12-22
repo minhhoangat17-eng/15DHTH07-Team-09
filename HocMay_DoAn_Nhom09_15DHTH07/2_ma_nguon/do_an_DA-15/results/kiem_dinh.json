@@ -1,0 +1,49 @@
+{
+  "quy_tac": "Wilcoxon ghép cặp hai phía trên 50 lần đo, thật khi p < 0,05",
+  "phuong_an_erl": "giu",
+  "so_lan_do": 50,
+  "nsc_long": {
+    "macro_f1": "0.5085 ± 0.0401",
+    "tham_so_chon": {
+      "0.0": 31,
+      "0.1": 9,
+      "0.2": 4,
+      "0.3": 4,
+      "0.5": 2
+    },
+    "p_so_voi_nsc_delta0": 0.0517939143878604,
+    "chenh_lech_tb_voi_delta0": -0.002311018464497988
+  },
+  "lda_long": {
+    "macro_f1": "0.5099 ± 0.0423",
+    "tham_so_chon": {
+      "6": 1,
+      "7": 8,
+      "8": 41
+    },
+    "p_so_voi_nsc_delta0": 0.6051405400941228,
+    "chenh_lech_tb_voi_delta0": -0.0008506700453360727
+  },
+  "pca_long": {
+    "macro_f1": "0.5079 ± 0.0405",
+    "tham_so_chon": {
+      "7": 1,
+      "8": 49
+    },
+    "p_so_voi_nsc_delta0": 0.06207125225267518,
+    "chenh_lech_tb_voi_delta0": -0.0029301606741668584
+  },
+  "lda_co_rut_long": {
+    "macro_f1": "0.5126 ± 0.0430",
+    "tham_so_chon": {
+      "0.0": 48,
+      "0.1": 2
+    },
+    "p_so_voi_nsc_delta0": 0.35217499509373695,
+    "chenh_lech_tb_voi_delta0": 0.001805519528538957
+  },
+  "lda_long_vs_nsc_long_p": 0.6947463342363385,
+  "lda_long_vs_pca_long_p": 0.3325668996889135,
+  "delta_tot_tren_duong_trung_binh": 0.0,
+  "p_delta_tot_duong_vs_delta0": 1.0
+}

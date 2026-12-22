@@ -1,0 +1,9 @@
+# dữ liệu gốc tải về - KHÔNG đưa lên kho mã (data/nap.py tự tải lại)
+data/raw/
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+.vscode/
+.idea/

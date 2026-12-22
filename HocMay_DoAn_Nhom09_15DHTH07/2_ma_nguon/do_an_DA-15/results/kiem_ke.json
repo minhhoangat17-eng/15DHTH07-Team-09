@@ -1,0 +1,143 @@
+{
+  "so_dong": 1484,
+  "so_cot_goc": 10,
+  "so_dac_trung": 8,
+  "kieu_cot": {
+    "ten": "object",
+    "mcg": "float64",
+    "gvh": "float64",
+    "alm": "float64",
+    "mit": "float64",
+    "erl": "float64",
+    "pox": "float64",
+    "vac": "float64",
+    "nuc": "float64",
+    "lop": "object"
+  },
+  "o_khuyet": {
+    "ten": 0,
+    "mcg": 0,
+    "gvh": 0,
+    "alm": 0,
+    "mit": 0,
+    "erl": 0,
+    "pox": 0,
+    "vac": 0,
+    "nuc": 0,
+    "lop": 0
+  },
+  "dong_trung_hoan_toan": 22,
+  "dong_trung_khi_bo_ten": 31,
+  "phan_bo_lop": {
+    "CYT": 463,
+    "NUC": 429,
+    "MIT": 244,
+    "ME3": 163,
+    "ME2": 51,
+    "ME1": 44,
+    "EXC": 35,
+    "VAC": 30,
+    "POX": 20,
+    "ERL": 5
+  },
+  "ty_le_lon_nho": 92.6,
+  "so_gia_tri_khac_nhau": {
+    "mcg": 81,
+    "gvh": 79,
+    "alm": 53,
+    "mit": 78,
+    "erl": 2,
+    "pox": 3,
+    "vac": 48,
+    "nuc": 68
+  },
+  "gia_tri_erl": [
+    0.5,
+    1.0
+  ],
+  "min": {
+    "mcg": 0.11,
+    "gvh": 0.13,
+    "alm": 0.21,
+    "mit": 0.0,
+    "erl": 0.5,
+    "pox": 0.0,
+    "vac": 0.0,
+    "nuc": 0.0
+  },
+  "max": {
+    "mcg": 1.0,
+    "gvh": 1.0,
+    "alm": 1.0,
+    "mit": 1.0,
+    "erl": 1.0,
+    "pox": 0.83,
+    "vac": 0.73,
+    "nuc": 1.0
+  },
+  "trung_binh": {
+    "mcg": 0.5001,
+    "gvh": 0.4999,
+    "alm": 0.5,
+    "mit": 0.2612,
+    "erl": 0.5047,
+    "pox": 0.0075,
+    "vac": 0.4999,
+    "nuc": 0.2762
+  },
+  "do_lech_chuan": {
+    "mcg": 0.1373,
+    "gvh": 0.1239,
+    "alm": 0.0867,
+    "mit": 0.1371,
+    "erl": 0.0484,
+    "pox": 0.0757,
+    "vac": 0.0578,
+    "nuc": 0.1065
+  },
+  "so_dieu_kien_sau_chuan_hoa": 2.11,
+  "pca_k_80": 6,
+  "pca_k_95": 8,
+  "chenh_lech_voi_de_tai": {},
+  "ghi_chu": "yeast.names ghi EXC = 37 nhưng file yeast.data thực tế có 35 mẫu EXC, khớp đề tài; tổng vẫn 1484.",
+  "kiem_tra_phan_tang_5_phan": {
+    "lop_khong_du_mau": {},
+    "erl_moi_phan_kiem_tra": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "erl_moi_tap_huan_luyen": [
+      4,
+      4,
+      4,
+      4,
+      4
+    ]
+  },
+  "phuong_an_erl": "giu",
+  "mo_ta_cot": {
+    "mcg": "Phương pháp McGeoch nhận dạng chuỗi tín hiệu (signal sequence) ở đầu N",
+    "gvh": "Phương pháp von Heijne nhận dạng chuỗi tín hiệu, kèm vị trí cắt",
+    "alm": "Điểm của chương trình ALOM dự đoán đoạn xuyên màng (membrane spanning)",
+    "mit": "Điểm phân biệt thành phần amino acid của 20 gốc đầu N: ty thể hay không",
+    "erl": "Có chuỗi con HDEL ở đầu C (tín hiệu giữ lại trong lòng lưới nội chất) - nhị phân",
+    "pox": "Tín hiệu đích peroxisome ở đầu C (PTS1)",
+    "vac": "Điểm phân biệt thành phần amino acid: không bào/ngoại bào hay không",
+    "nuc": "Điểm phân biệt tín hiệu định vị nhân (NLS): nhân hay không"
+  },
+  "mo_ta_lop": {
+    "CYT": "Bào tương / khung xương tế bào",
+    "NUC": "Nhân",
+    "MIT": "Ty thể",
+    "ME3": "Protein màng, không có tín hiệu đầu N",
+    "ME2": "Protein màng, tín hiệu không bị cắt",
+    "ME1": "Protein màng, tín hiệu bị cắt",
+    "EXC": "Ngoại bào",
+    "VAC": "Không bào",
+    "POX": "Peroxisome",
+    "ERL": "Lòng lưới nội chất"
+  }
+}

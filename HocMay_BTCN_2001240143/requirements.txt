@@ -1,0 +1,5 @@
+# Python 3.8.2 - phien ban da dung de chay 2001240143.py
+numpy==1.24.4
+pandas==2.0.3
+scikit-learn==1.3.2
+matplotlib==3.7.5
