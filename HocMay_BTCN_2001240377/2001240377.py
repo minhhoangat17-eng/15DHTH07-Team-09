@@ -200,37 +200,36 @@ print(f"Số ô khuyết còn lại: {df.isna().sum().sum()}")
 
 # ── BẢNG SO SÁNH TRƯỚC VÀ SAU TIỀN XỬ LÝ ──
 
-comparison = pd.DataFrame(
-    {
-        "Tiêu chí": [
-            "Số lượng bản ghi",
-            "Số bản ghi trùng lặp",
-            "Tổng số ô khuyết",
-            "Ô khuyết buoy",
-            "Ô khuyết mer_winds",
-            "Ô khuyết humidity",
-        ],
-        "Trước xử lý": [
-            len(df_raw),
-            df_raw.duplicated().sum(),
-            df_raw.isna().sum().sum(),
-            df_raw["buoy"].isna().sum(),
-            df_raw["mer_winds"].isna().sum(),
-            df_raw["humidity"].isna().sum(),
-        ],
-        "Sau xử lý": [
-            len(df),
-            df.duplicated().sum(),
-            df.isna().sum().sum(),
-            df["buoy"].isna().sum(),
-            df["mer_winds"].isna().sum(),
-            df["humidity"].isna().sum(),
-        ],
-    }
-)
+comparison = pd.DataFrame({
+    "Tiêu chí": [
+        "Số lượng bản ghi",
+        "Số bản ghi trùng lặp",
+        "Tổng số ô khuyết",
+        "Ô khuyết buoy",
+        "Ô khuyết mer_winds",
+        "Ô khuyết humidity"
+    ],
+    "Trước xử lý": [
+        len(df_raw),
+        df_raw.duplicated().sum(),
+        df_raw.isna().sum().sum(),
+        df_raw["buoy"].isna().sum(),
+        df_raw["mer_winds"].isna().sum(),
+        df_raw["humidity"].isna().sum()
+    ],
+    "Sau xử lý": [
+        len(df),
+        df.duplicated().sum(),
+        df.isna().sum().sum(),
+        df["buoy"].isna().sum(),
+        df["mer_winds"].isna().sum(),
+        df["humidity"].isna().sum()
+    ]
+})
 
 print("\n--- BẢNG SO SÁNH TRƯỚC VÀ SAU TIỀN XỬ LÝ ---")
 print(comparison.to_string(index=False))
+
 
 
 # ── A5. Phân tích tương quan (C2) ─────────────────────────────────────────────
